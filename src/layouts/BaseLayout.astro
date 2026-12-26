@@ -37,6 +37,9 @@ const origin = Astro.site ?? Astro.url;
 const root = baseOrigin(origin);
 const canonical = new URL(Astro.url.pathname, origin).href;
 const ogImage = absoluteUrl(image, origin);
+const isProfile = canonical === absoluteUrl('/hakkimda/', origin);
+const isContact = canonical === absoluteUrl('/iletisim/', origin);
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -46,8 +49,20 @@ const jsonLd = {
       '@id': `${root}/#website`,
       url: `${root}/`,
       name: CONTENT.seo.schemaName,
+      alternateName: [CONTENT.identity.name, `Avukat ${CONTENT.identity.name}`],
       inLanguage: CONTENT.locale,
       publisher: { '@id': `${root}/#business` },
+    },
+    {
+      '@type': isProfile ? 'ProfilePage' : isContact ? 'ContactPage' : 'WebPage',
+      '@id': `${canonical}#webpage`,
+      url: canonical,
+      name: fullTitle,
+      description,
+      inLanguage: CONTENT.locale,
+      isPartOf: { '@id': `${root}/#website` },
+      about: { '@id': `${root}/#person` },
+      mainEntity: { '@id': `${root}/#${isContact ? 'business' : 'person'}` },
     },
     {
       '@type': 'Attorney',
@@ -57,6 +72,7 @@ const jsonLd = {
       description: CONTENT.seo.siteDescription,
       url: `${root}/`,
       image: ogImage,
+      logo: absoluteUrl('/icon-512.png', origin),
       telephone: CONTENT.contact.phone,
       email: CONTENT.contact.email,
       areaServed: { '@type': 'City', name: CONTENT.contact.city },
@@ -71,8 +87,14 @@ const jsonLd = {
     {
       '@type': 'Person',
       '@id': `${root}/#person`,
-      name: CONTENT.identity.fullName,
+      name: CONTENT.identity.name,
+      alternateName: [CONTENT.identity.fullName, `Avukat ${CONTENT.identity.name}`],
+      honorificPrefix: 'Av.',
+      url: absoluteUrl('/hakkimda/', origin),
+      mainEntityOfPage: { '@id': `${root}/hakkimda/#webpage` },
+      description: CONTENT.seo.siteDescription,
       jobTitle: CONTENT.identity.role,
+      alumniOf: { '@type': 'CollegeOrUniversity', name: CONTENT.cv.education[1].school },
       worksFor: { '@id': `${root}/#business` },
       sameAs: [CONTENT.contact.linkedin],
       knowsLanguage: CONTENT.seo.schemaLanguages,
@@ -100,6 +122,7 @@ const jsonLd = {
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
     {noindex && <meta name="robots" content={CONTENT.seo.robotsNoindex} />}
 
     <meta property="og:type" content={type} />

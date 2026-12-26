@@ -45,9 +45,9 @@ const EMAIL = 'bengisuarslan006@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/bengisu-arslan-09b933199';
 const LINKEDIN_LABEL = 'linkedin.com/in/bengisu-arslan-09b933199';
 
-const SITE_TITLE = `Ankara Avukat | ${FULL_NAME}`;
+const SITE_TITLE = `Avukat ${NAME} | Ankara`;
 const SITE_DESCRIPTION =
-  'Ankara’da serbest avukat Av. Bengisu Arslan: dava takibi, hukuki danışmanlık, sözleşme yönetimi ve uyuşmazlık çözümü. Randevu için iletişime geçin.';
+  'Avukat Bengisu Arslan, Ankara’da dava takibi, hukuki danışmanlık, sözleşme yönetimi ve uyuşmazlık çözümü alanlarında çalışır. Özgeçmiş ve iletişim bilgileri.';
 
 const upper = (value: string) => value.toLocaleUpperCase('tr-TR');
 
@@ -300,7 +300,7 @@ export const CONTENT = {
       rail: `${CITY} · ${OFFICE} · ${FOUNDED}`,
       /** Büyük isim: her satır ayrı maskelenir. */
       nameLines: ['BENGİSU', 'ARSLAN'],
-      lead: `${TAGLINE} Ankara’da serbest avukat olarak dava takibi, hukuki danışmanlık ve sözleşme yönetimi alanlarında hizmet veriyorum.`,
+      lead: `Ben Avukat ${NAME}. Ankara’da serbest avukat olarak dava takibi, hukuki danışmanlık ve sözleşme yönetimi alanlarında hizmet veriyorum.`,
       caption: STARTED,
       meta: [
         { label: 'Konum', value: LOCATION },
@@ -371,14 +371,14 @@ export const CONTENT = {
    * ------------------------------------------------------------------ */
   about: {
     seo: {
-      title: 'Ankara Avukat Hakkında',
+      title: 'Hakkımda ve Özgeçmiş',
       description:
         'Ankara’da serbest avukat Av. Bengisu Arslan’ın eğitimi, mesleki deneyimi, stajları, üyelikleri, sertifikaları ve yetkinlikleri.',
     },
     hero: {
       numeral: 'I',
       eyebrow: 'Özgeçmiş',
-      title: 'Hakkımda',
+      title: `Avukat ${NAME}`,
       lead: `Kırıkkale Üniversitesi Hukuk Fakültesi mezunu; Anayasa Mahkemesi ve TBMM stajlarının ardından ${STARTED} Ankara’da serbest avukat.`,
     },
     biography: {

@@ -46,9 +46,12 @@ Dev server runs at http://localhost:4321.
 
 ## Configuration
 
-- **Domain**: set `SITE_URL` in the deployment environment to the real origin before building.
-  `astro.config.mjs` warns during a production build and falls back to `https://example.com` when it is
-  missing. It drives canonical URLs, OG tags, structured data, the sitemap and the generated robots.txt.
+- **Domain**: defaults to `https://av.bengisuarslan.com`. Override `SITE_URL` when deploying to another
+  origin. It drives canonical URLs, OG tags, structured data, the sitemap and generated robots.txt.
+- **Google verification**: optionally set the GitHub Actions repository variable
+  `PUBLIC_GOOGLE_SITE_VERIFICATION` to the Search Console HTML-tag verification token, then redeploy.
+  DNS verification of a Domain property is also supported by Google and needs no code change.
+  See [SEO.md](./SEO.md) for indexing and branded-search follow-up.
 - **Brand tokens**: edit the `@theme` block in `src/styles/global.css` (obsidian, brass, parchment,
   and the Cinzel / EB Garamond type pairing).
 - **Content**: every visible string lives in `src/data/content.ts` — identity and contact details,

@@ -20,6 +20,7 @@ env:
   # Özel alan adı (public/CNAME ile aynı olmalı). Alan adı kökten servis
   # edildiği için BASE_PATH gerekmez; varsayılan "/" kullanılır.
   SITE_URL: https://av.bengisuarslan.com
+  PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.PUBLIC_GOOGLE_SITE_VERIFICATION }}
 
 jobs:
   build:
