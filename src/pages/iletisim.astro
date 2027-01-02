@@ -19,7 +19,7 @@ const channelLinks: Record<(typeof contactPage.channels)[number]['id'], ChannelL
   phone: { value: contact.phone, href: `tel:${contact.phoneHref}`, external: false },
   email: { value: contact.email, href: `mailto:${contact.email}`, external: false },
   linkedin: { value: contactPage.linkedinValue, href: contact.linkedin, external: true },
-  location: { value: contact.location, href: null, external: false },
+  location: { value: contact.address, href: null, external: false },
 };
 
 const channels = contactPage.channels.map((channel) => ({
@@ -42,14 +42,22 @@ const channels = contactPage.channels.map((channel) => ({
         {contactPage.channelsHeading}
       </h2>
 
-      <ul class="grid gap-px overflow-hidden border border-ink-900/12 bg-ink-900/12 sm:grid-cols-2">
+      <ul class="grid gap-px overflow-hidden border border-ink-900/12 bg-ink-900/12 sm:grid-cols-2 sm:grid-rows-2 sm:grid-flow-col">
         {channels.map((channel) => (
           <li class="bg-parchment-50 p-8 sm:p-10" data-reveal>
             <p class="font-display text-[0.55rem] uppercase tracking-[0.42em] text-gold-700">
               {channel.label}
             </p>
 
-            <p class="mt-5 font-display text-xl leading-snug text-ink-900">
+            <p
+              class:list={[
+                'mt-5 text-xl leading-snug text-ink-900',
+                {
+                  'whitespace-pre-line': channel.id === 'location',
+                  'font-display': channel.id === 'phone',
+                },
+              ]}
+            >
               {channel.href ? (
                 <a
                   class="link-rule break-all"
@@ -64,10 +72,29 @@ const channels = contactPage.channels.map((channel) => ({
               )}
             </p>
 
-            <p class="mt-3 text-[0.92rem] leading-relaxed text-stone-500">{channel.note}</p>
+            {channel.note && (
+              <p class="mt-3 text-[0.92rem] leading-relaxed text-stone-500">{channel.note}</p>
+            )}
           </li>
         ))}
       </ul>
+
+      <section
+        class="border border-t-0 border-ink-900/12 bg-parchment-100 p-6 sm:p-10"
+        aria-labelledby="saatler"
+      >
+        <h2 id="saatler" class="font-display text-xl text-ink-900">
+          {contactPage.hours.title}
+        </h2>
+        <dl class="mt-5 grid gap-4 sm:grid-cols-2 sm:gap-12">
+          {contactPage.hours.schedule.map(({ days, hours }) => (
+            <div class="flex flex-wrap items-baseline justify-between gap-x-3 border-t border-ink-900/12 pt-3 text-lg">
+              <dt class="text-stone-600">{days}</dt>
+              <dd class="font-medium text-ink-900">{hours}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       <p class="mt-10 max-w-2xl text-[0.95rem] leading-relaxed text-stone-500" data-reveal>
         {ui.notes.confidentiality}
@@ -103,6 +130,12 @@ const channels = contactPage.channels.map((channel) => ({
           </div>
           <div>
             <dt class="font-display text-[0.55rem] uppercase tracking-[0.42em] text-gold-500">
+              {contactPage.details.location}
+            </dt>
+            <dd class="mt-2 whitespace-pre-line text-parchment-200/75">{contact.address}</dd>
+          </div>
+          <div>
+            <dt class="font-display text-[0.55rem] uppercase tracking-[0.42em] text-gold-500">
               {contactPage.details.email}
             </dt>
             <dd class="mt-2">
@@ -110,12 +143,6 @@ const channels = contactPage.channels.map((channel) => ({
                 {contact.email}
               </a>
             </dd>
-          </div>
-          <div>
-            <dt class="font-display text-[0.55rem] uppercase tracking-[0.42em] text-gold-500">
-              {contactPage.details.location}
-            </dt>
-            <dd class="mt-2 text-parchment-200/75">{contact.location}</dd>
           </div>
         </dl>
       </div>

@@ -31,7 +31,7 @@ const LOCALE = 'tr' as const;
 const NAME = 'Bengisu Arslan';
 const FULL_NAME = 'Av. Bengisu Arslan';
 const ROLE = 'Avukat';
-const NAV_ROLE_LABEL = 'Avukatlık & Hukuki Danışmanlık';
+const NAV_ROLE_LABEL = 'Hukuk ve Danışmanlık';
 const OFFICE = 'Hukuk Bürosu';
 const CITY = 'Ankara';
 const LOCATION = 'Ankara, Türkiye';
@@ -41,13 +41,13 @@ const FOUNDED = 2024;
 
 const PHONE = '+90 542 494 55 41';
 const PHONE_HREF = '+905424945541';
-const EMAIL = 'bengisuarslan006@gmail.com';
+const EMAIL = 'av.bengisuarslan@gmail.com';
 const LINKEDIN = 'https://www.linkedin.com/in/bengisu-arslan-09b933199';
 const LINKEDIN_LABEL = 'linkedin.com/in/bengisu-arslan-09b933199';
 
 const SITE_TITLE = `Avukat ${NAME} | Ankara`;
 const SITE_DESCRIPTION =
-  'Avukat Bengisu Arslan, Ankara’da dava takibi, hukuki danışmanlık, sözleşme yönetimi ve uyuşmazlık çözümü alanlarında çalışır. Özgeçmiş ve iletişim bilgileri.';
+  'Avukat Bengisu Arslan, Ankara’da dava takibi, hukuki danışmanlık, sözleşme yönetimi ve uyuşmazlık çözümü alanlarında çalışır. Mesleki yaklaşımı ve iletişim bilgileri.';
 
 const upper = (value: string) => value.toLocaleUpperCase('tr-TR');
 
@@ -92,6 +92,7 @@ export const CONTENT = {
     linkedinLabel: LINKEDIN_LABEL,
     city: CITY,
     location: LOCATION,
+    address: 'Kızılırmak Mah. 1443 Cad. No: 25 B İç Kapı No: 8\nÇankaya/ Ankara',
     country: 'Türkiye',
     countryCode: 'TR',
   },
@@ -169,14 +170,16 @@ export const CONTENT = {
   cv: {
     /** Biyografi paragrafları. `home`/`about` bölümleri bu anahtarlara atıf yapar. */
     bio: {
-      graduation:
-        '2018 yılında Tuzluçayır Anadolu Lisesi’nden okul birinciliği ile mezun olduktan sonra hukuk eğitimimi 2022 yılında Kırıkkale Üniversitesi Hukuk Fakültesi’nde tamamladım.',
-      publicLaw:
-        'Lisans sürecimde T.C. Anayasa Mahkemesi ve Türkiye Büyük Millet Meclisi bünyesinde gerçekleştirdiğim stajlar sayesinde kamu hukuku, yasama teknikleri ve idari işleyiş konularında derinlemesine yetkinlik kazandım.',
+      opening:
+        'Bengisu Arslan, Ocak 2024’ten bu yana Ankara’da serbest avukat olarak çalışmaktadır. Dava takibinin yanı sıra sözleşmelerin hazırlanması, müzakeresi ve uygulanması aşamalarında hukuki danışmanlık sunmaktadır.',
       practice:
-        'Ocak 2024’ten bu yana Ankara’da serbest avukat olarak; mevzuata uygunluk, yasal risk analizi ve uyuşmazlık çözümü alanlarında faaliyet gösteriyorum.',
+        'Arslan, sözleşme incelemelerinde tarafların yükümlülükleri, fesih koşulları ve sözleşmenin ihlalinden doğabilecek sorumluluk üzerinde durur. Uyuşmazlıklarda ise taleplerin hukuki dayanağını, mevcut delilleri ve başvuru sürelerini değerlendirir.',
+      graduation:
+        'Liseyi birincilikle bitirdikten sonra Kırıkkale Üniversitesi Hukuk Fakültesinden 2022 yılında mezun olan Arslan, hukuk eğitimi sırasında Türkiye Büyük Millet Meclisinde ve Anayasa Mahkemesinde staj yaptı. Bu dönemde yasama çalışmalarını ve bireysel başvuruların incelenme sürecini takip etti.',
       academic:
-        'Akademik gelişimimi İstanbul Üniversitesi Açıköğretim Fakültesi Siyaset Bilimi ve Kamu Yönetimi bölümünde sürdürerek hukuki bilgimi idari yönetim perspektifiyle güçlendirmeyi hedefliyor, çözüm odaklı bir yaklaşımla çalışıyorum.',
+        'Üniversite yıllarında Hukuki Bakış Topluluğunun kurucu başkanlığını üstlendi. 2021–2024 yılları arasında Genç Hukukçular Derneğinin yönetim kurulunda yer aldı.',
+      boardRoles:
+        'Arslan, 2026–2028 döneminde Ankara Barosu Genç Avukatlar Kurulunda yürütme kurulu üyesi, Yozgatlı Hukukçular Derneğinde ise kurucu yönetim kurulu üyesi olarak görev yapmaktadır.',
     },
 
     education: [
@@ -235,6 +238,16 @@ export const CONTENT = {
     ],
 
     memberships: [
+      {
+        org: 'Ankara Barosu Genç Avukatlar Kurulu',
+        role: 'Yürütme Kurulu Üyesi',
+        period: '2026–2028',
+      },
+      {
+        org: 'Yozgatlı Hukukçular Derneği',
+        role: 'Kurucu Yönetim Kurulu Üyesi',
+        period: '2026–2028',
+      },
       { org: 'ELSA Ankara', role: 'Aktif Üye', period: 'Eylül 2019 — Halen' },
       {
         org: 'Genç Hukukçular Derneği',
@@ -295,55 +308,47 @@ export const CONTENT = {
   home: {
     seo: { title: SITE_TITLE, description: SITE_DESCRIPTION },
     hero: {
-      eyebrow: `Serbest Avukatlık · ${CITY}`,
       /** Sayfanın sol kenarındaki dikey şerit. */
       rail: `${CITY} · ${OFFICE} · ${FOUNDED}`,
       /** Büyük isim: her satır ayrı maskelenir. */
       nameLines: ['BENGİSU', 'ARSLAN'],
-      lead: `Ben Avukat ${NAME}. Ankara’da serbest avukat olarak dava takibi, hukuki danışmanlık ve sözleşme yönetimi alanlarında hizmet veriyorum.`,
+      lead: 'Ankara’da avukatlık ve hukuki danışmanlık.',
       caption: STARTED,
-      meta: [
-        { label: 'Konum', value: LOCATION },
-        { label: 'Faaliyet', value: 'Mevzuat uyumu · Risk analizi · Uyuşmazlık çözümü' },
-        { label: 'Diller', value: 'Türkçe · İngilizce' },
-      ],
     },
     intro: {
       id: 'tanitim',
       numeral: 'I',
-      eyebrow: 'Tanıtım',
-      statement:
-        'Dosyayı bütünüyle okuyan, mevzuatı güncel haliyle tarayan ve süreci baştan öngörülebilir kılan bir hukuki yaklaşım.',
-      /** Gösterilecek biyografi paragrafları, sırasıyla (cv.bio anahtarları). */
-      paragraphs: ['practice', 'graduation', 'academic'],
+      eyebrow: 'Hakkımda',
+      statement: 'Avukat Bengisu Arslan',
+      paragraphs: ['opening', 'boardRoles'],
     },
     practice: {
       id: 'alanlar',
       numeral: 'II',
       eyebrow: 'Faaliyet Alanları',
-      title: 'Yürütülen çalışma alanları',
-      lead: 'Büroda yürütülen işler; mevzuata uygunluk, yasal risk analizi ve uyuşmazlık çözümü başlıkları altında toplanır.',
+      title: 'Danışmanlık Ve Dava Takibi',
+      lead: 'Av. Bengisu Arslan, özel hukuk ve kamu hukuku alanlarında danışmanlık sunar. Müvekkillerini müzakerelerde, idari başvurularda ve yargı mercileri önünde temsil eder.',
     },
     approach: {
       id: 'yaklasim',
       numeral: 'III',
       eyebrow: 'Yaklaşım',
-      title: 'Çözüm odaklı, öngörülebilir bir yöntem',
+      title: 'Hukuki Değerlendirme',
       principles: [
         {
           numeral: 'I',
-          title: 'Mevzuata Uygunluk',
-          text: 'Her dosyada güncel mevzuat ve içtihat taranır; hukuki zemin netleşmeden adım atılmaz.',
+          title: 'Hak Ve Yükümlülükler',
+          text: 'Tarafların hak ve yükümlülükleri sözleşme hükümleri, ilgili mevzuat ve güncel yargı kararları çerçevesinde incelenir.',
         },
         {
           numeral: 'II',
-          title: 'Yasal Risk Analizi',
-          text: 'İhtilaf doğmadan önce sözleşme ve süreçler incelenerek olası riskler öngörülür ve sınırlandırılır.',
+          title: 'Deliller Ve Süreler',
+          text: 'Sözleşmeler, yazışmalar ve ödeme kayıtları ispat açısından değerlendirilir. Başvuru ve itiraz süreleri belirlenir.',
         },
         {
           numeral: 'III',
-          title: 'Uyuşmazlık Çözümü',
-          text: 'Öncelik müzakere ve sulh yoluyla çözümdedir; yargılama gerektiğinde süreç titizlikle takip edilir.',
+          title: 'Usul Ve Maliyet',
+          text: 'Müzakere, sulh ve dava seçenekleri süre, masraf ve sonucun uygulanabilirliği bakımından karşılaştırılır.',
         },
       ],
     },
@@ -351,18 +356,14 @@ export const CONTENT = {
       id: 'deneyim',
       numeral: 'IV',
       eyebrow: 'Eğitim & Deneyim',
-      title: 'Kamu hukukundan serbest avukatlığa',
+      title: 'Kamu Hukukundan Serbest Avukatlığa',
       /** Deneyim maddelerinden kaç tanesi ana sayfada gösterilsin. */
       highlightCount: 3,
     },
-    quote: {
-      text: 'Hukuki bilgiyi idari yönetim perspektifiyle güçlendiren, çözüm odaklı bir yaklaşım.',
-      attribution: FULL_NAME,
-    },
     cta: {
-      eyebrow: 'Görüşme',
-      title: 'Dosyanızı birlikte değerlendirelim.',
-      text: 'İlk görüşme talebiniz için telefon veya e-posta ile ulaşabilir; kısa bir ön bilgilendirme ile randevu oluşturabilirsiniz.',
+      eyebrow: 'İletişim',
+      title: 'Görüşme Ve Randevu',
+      text: 'Randevu taleplerinizi telefon veya e-posta yoluyla iletebilirsiniz.',
     },
   },
 
@@ -371,193 +372,267 @@ export const CONTENT = {
    * ------------------------------------------------------------------ */
   about: {
     seo: {
-      title: 'Hakkımda ve Özgeçmiş',
+      title: 'Hakkımda',
       description:
-        'Ankara’da serbest avukat Av. Bengisu Arslan’ın eğitimi, mesleki deneyimi, stajları, üyelikleri, sertifikaları ve yetkinlikleri.',
+        'Avukat Bengisu Arslan’ın Ankara’daki avukatlık çalışmaları, hukuk eğitimi ve meslek kuruluşlarındaki görevleri.',
     },
     hero: {
-      numeral: 'I',
-      eyebrow: 'Özgeçmiş',
-      title: `Avukat ${NAME}`,
-      lead: `Kırıkkale Üniversitesi Hukuk Fakültesi mezunu; Anayasa Mahkemesi ve TBMM stajlarının ardından ${STARTED} Ankara’da serbest avukat.`,
+      eyebrow: 'Avukat Bengisu Arslan',
+      title: 'Hakkımda',
+      lead: 'Avukat Bengisu Arslan, Ocak 2024’ten bu yana Ankara’da serbest avukatlık yapmaktadır. Çalışmaları sözleşmeler hukuku, hukuki danışmanlık ve uyuşmazlıkların çözümü üzerine yoğunlaşmaktadır.',
     },
     biography: {
-      id: 'biyografi',
-      numeral: 'II',
-      eyebrow: 'Biyografi',
-      title: 'Hukuki yaklaşımım',
-      /** Tüm biyografi paragrafları, sırasıyla (cv.bio anahtarları). */
-      paragraphs: ['graduation', 'publicLaw', 'practice', 'academic'],
-    },
-    card: {
-      aria: 'Künye',
-      labels: {
-        name: 'Ad',
-        location: 'Konum',
-        activity: 'Faaliyet',
-        languages: 'Diller',
-        link: 'Bağlantı',
-      },
-      activityValue: `Serbest avukatlık · ${STARTED}`,
-    },
-    education: { id: 'egitim', numeral: 'III', eyebrow: 'Eğitim', title: 'Akademik geçmiş' },
-    experience: { id: 'deneyim', numeral: 'IV', eyebrow: 'İş Deneyimi', title: 'Mesleki deneyim' },
-    internships: { numeral: 'V', eyebrow: 'Staj Deneyimi', title: 'Kurumsal stajlar' },
-    memberships: {
-      id: 'uyelikler',
-      numeral: 'VI',
-      eyebrow: 'Üyelikler ve Faaliyetler',
-      title: 'Mesleki topluluklarda yer almak',
-    },
-    certifications: {
-      id: 'sertifikalar',
-      numeral: 'VII',
-      eyebrow: 'Eğitim ve Nitelikler',
-      title: 'Sertifika ve programlar',
-    },
-    skills: {
-      id: 'yetkinlikler',
-      numeral: 'VIII',
-      eyebrow: 'Yetkinlikler',
-      title: 'Teknik ve kişisel beceriler',
-      lead: 'Duruşma yönetiminden hukuki yazıma, dijital hukuk araçlarından müzakereye uzanan bir beceri seti.',
+      paragraphs: ['practice', 'graduation', 'academic', 'boardRoles'],
     },
     cta: {
       aria: 'İletişim çağrısı',
-      title: 'Hukuki bir sorunuz için görüşme talep edin.',
+      title: 'Hukuki Bir Sorunuz İçin Görüşme Talep Edin.',
     },
   },
 
   /* ------------------------------------------------------------------ *
    * FAALİYET ALANLARI SAYFASI
    * ------------------------------------------------------------------ */
-  /* ------------------------------------------------------------------ *
-   * FAALİYET ALANI DETAY SAYFALARI — SEO META (slug ile eşleşir)
-   * ------------------------------------------------------------------ */
-  practiceAreaSeo: {
-    'dava-takibi': {
-      title: 'Dava Takibi ve Yargılama',
-      description:
-        'Ankara’da dava takibi: dilekçe hazırlığı, duruşma ve süre yönetimi, müvekkil temsili. Av. Bengisu Arslan ile değerlendirin.',
-    },
-    'hukuki-danismanlik': {
-      title: 'Hukuki Danışmanlık ve Uyum',
-      description:
-        'Ankara’da hukuki danışmanlık ve mevzuat uyumu: değişikliklerin takibi, uyum değerlendirmesi ve yazılı hukuki görüş.',
-    },
-    'sozlesme-yonetimi': {
-      title: 'Sözleşme ve Yasal Risk Analizi',
-      description:
-        'Ankara’da sözleşme yönetimi ve yasal risk analizi: sözleşme hazırlama, inceleme ve olası ihtilafların önlenmesi.',
-    },
-    'uyusmazlik-cozumu': {
-      title: 'Uyuşmazlık Çözümü ve Müzakere',
-      description:
-        'Ankara’da uyuşmazlık çözümü: müzakere ve sulh öncelikli yaklaşım, gerektiğinde yargı yolunun etkin kullanımı.',
-    },
-    'bilisim-hukuku': {
-      title: 'Bilişim ve Teknoloji Hukuku',
-      description:
-        'Ankara’da bilişim hukuku: dijital uyuşmazlıklar, kripto varlık düzenlemeleri ve yapay zekânın hukuki etkileri.',
-    },
-    'kamu-hukuku': {
-      title: 'Kamu Hukuku ve İdari Süreçler',
-      description:
-        'Ankara’da kamu hukuku ve idari süreçler: idari işleyiş, yazışma usulleri ve mevzuat incelemesi.',
-    },
-  },
-
   practiceAreas: {
     seo: {
       title: 'Avukatlık Faaliyet Alanları',
       description:
-        'Ankara’da avukatlık hizmetleri: dava takibi, hukuki danışmanlık, sözleşme yönetimi, uyuşmazlık çözümü, bilişim ve kamu hukuku.',
+        'Av. Bengisu Arslan’ın ceza, aile, miras, iş, ticaret ve diğer hukuk dallarındaki danışmanlık ve dava takibi faaliyetleri.',
     },
     hero: {
       numeral: 'II',
       eyebrow: 'Çalışma Alanları',
       title: 'Faaliyet Alanları',
-      lead: 'Büroda yürütülen işler altı başlık altında toplanır. Her başlık, dosyanın başlangıcından sonuçlandırılmasına kadar aynı titizlikle ele alınır.',
+      lead: 'Av. Bengisu Arslan’ın hukuki danışmanlık, dava takibi ve temsil faaliyetleri kapsamında ele aldığı başlıca konular.',
     },
     listAria: 'Faaliyet alanları listesi',
     cta: {
       aria: 'Görüşme çağrısı',
-      eyebrow: 'Sonraki Adım',
-      title: 'Uyuşmazlığınızı kısaca anlatın.',
-      text: 'Dosyanızın kapsamını değerlendirmek ve izlenecek yolu belirlemek için ilk görüşmeyi planlayalım.',
+      eyebrow: 'İletişim',
+      title: 'Hukuki Danışmanlık Ve Randevu',
+      text: 'Görüşmeler randevu ile yapılır. İletişim sayfasından büroya ulaşabilirsiniz.',
     },
     /** `slug` sayfa içi bağlantı çapasıdır — değiştirmeyin. */
     areas: [
       {
-        slug: 'dava-takibi',
+        slug: 'ceza-hukuku',
         numeral: 'I',
-        title: 'Dava Takibi ve Yargılama Süreçleri',
+        title: 'Ceza Hukuku',
         summary:
-          'Dava açılışından kararın icrasına kadar tüm yargılama sürecinin düzenli takibi ve müvekkil bilgilendirmesi.',
+          'Soruşturma ve kovuşturma aşamalarında şüpheli ve sanıkların savunması ile mağdur ve suçtan zarar görenlerin temsili.',
         items: [
-          'Dava dilekçelerinin ve hukuki metinlerin hazırlanması',
-          'Duruşmaların takibi ve müvekkil temsili',
-          'Dosya ve süre yönetimi ile usul güvenliğinin sağlanması',
+          'Suç duyurusu ve şikâyet dilekçeleri',
+          'İfade ve sorgu işlemleri',
+          'Tutuklama ve adli kontrol kararlarına itiraz',
+          'İstinaf ve temyiz başvuruları',
         ],
       },
       {
-        slug: 'hukuki-danismanlik',
+        slug: 'aile-hukuku',
         numeral: 'II',
-        title: 'Hukuki Danışmanlık ve Mevzuat Uyumu',
+        title: 'Aile Hukuku',
         summary:
-          'Değişen mevzuatın takibi, uyum değerlendirmesi ve gündelik hukuki sorulara yazılı danışmanlık.',
+          'Boşanma, velayet ve nafaka süreçleri ile evlilik birliğinin sona ermesinden doğan mali uyuşmazlıklar.',
         items: [
-          'Mevzuat değişikliklerinin izlenmesi ve etki değerlendirmesi',
-          'Hukuki araştırma, raporlama ve görüş hazırlanması',
-          'Kurum içi süreçlerin mevzuata uygunluk yönünden incelenmesi',
+          'Anlaşmalı boşanma protokolleri',
+          'Çekişmeli boşanma davaları',
+          'Velayet ve çocukla kişisel ilişki kurulması',
+          'Nafaka ve mal rejiminin tasfiyesi',
         ],
       },
       {
-        slug: 'sozlesme-yonetimi',
+        slug: 'miras-hukuku',
         numeral: 'III',
-        title: 'Sözleşme Yönetimi ve Yasal Risk Analizi',
+        title: 'Miras Hukuku',
         summary:
-          'Sözleşmelerin hazırlanması, incelenmesi ve ihtilaf doğmadan risklerin öngörülerek sınırlandırılması.',
+          'Mirasçıların haklarının belirlenmesi, terekenin paylaşılması ve miras bırakanın tasarruflarına ilişkin uyuşmazlıklar.',
         items: [
-          'Sözleşme taslağı hazırlanması ve revizyonu',
-          'Yasal risk analizi ve olası ihtilafların önlenmesi',
-          'Sözleşmesel yükümlülüklerin takibi',
+          'Mirasçılık belgesi ve terekenin tespiti',
+          'Mirasın reddi',
+          'Vasiyetnamenin iptali ve tenkis davaları',
+          'Muris muvazaasına dayalı tapu iptali ve tescil',
         ],
       },
       {
-        slug: 'uyusmazlik-cozumu',
+        slug: 'sigorta-hukuku',
         numeral: 'IV',
-        title: 'Uyuşmazlık Çözümü ve Müzakere',
+        title: 'Sigorta Hukuku',
         summary:
-          'Öncelikli hedef, müzakere ve sulh yoluyla çözüm; gerektiğinde yargı yolunun etkin kullanımı.',
+          'Sigorta poliçesindeki teminatların kapsamı, hasar bedelinin hesabı ve sigorta şirketinin ödeme yükümlülüğüne ilişkin uyuşmazlıklar.',
         items: [
-          'Müzakere ve sulh görüşmelerinin yürütülmesi',
-          'Uyuşmazlık stratejisinin kurgulanması',
-          'Alternatif çözüm yollarının değerlendirilmesi',
+          'Poliçe istisnaları ve muafiyetler',
+          'Hasar dosyaları ve eksper raporları',
+          'Eksik ödeme ve tazminat taleplerinin reddi',
+          'Sigorta Tahkim Komisyonuna başvurular',
+        ],
+      },
+      {
+        slug: 'kira-hukuku',
+        numeral: 'V',
+        title: 'Kira Hukuku',
+        summary:
+          'Konut ve işyeri kiralarında kira bedelinin belirlenmesi, sözleşmenin sona ermesi ve kiralananın tahliyesi.',
+        items: [
+          'Kira sözleşmelerinin düzenlenmesi',
+          'Kira bedelinin tespiti ve uyarlanması',
+          'Tahliye taahhüdü ve ihtiyaç nedeniyle tahliye',
+          'Kira alacakları ve güvence bedelinin iadesi',
+        ],
+      },
+      {
+        slug: 'idare-hukuku',
+        numeral: 'VI',
+        title: 'İdare Hukuku',
+        summary:
+          'İdari işlemlerin iptali ve kamu idarelerinin işlem veya eylemlerinden doğan zararların giderilmesine yönelik başvuru ve davalar.',
+        items: [
+          'İdari başvurular ve itirazlar',
+          'İptal davaları ve yürütmenin durdurulması talepleri',
+          'Tam yargı davaları',
+          'Kamu görevlilerinin atama ve disiplin işlemleri',
+        ],
+      },
+      {
+        slug: 'icra-ve-iflas-hukuku',
+        numeral: 'VII',
+        title: 'İcra Ve İflas Hukuku',
+        summary:
+          'Alacakların tahsili, borca yönelik itirazlar ve ödeme güçlüğünden kaynaklanan takip ve dava süreçleri.',
+        items: [
+          'İlamlı ve ilamsız icra takibi',
+          'Ödeme emrine itiraz ve itirazın iptali davaları',
+          'Haciz ve satış işlemleri',
+          'İflas ve konkordato süreçleri',
+        ],
+      },
+      {
+        slug: 'is-hukuku',
+        numeral: 'VIII',
+        title: 'İş Hukuku',
+        summary:
+          'İş sözleşmesinin kurulması, çalışma koşulları ve iş ilişkisinin sona ermesinden doğan işçi ve işveren uyuşmazlıkları.',
+        items: [
+          'İş sözleşmeleri ve fesih bildirimleri',
+          'Kıdem ve ihbar tazminatı',
+          'Ücret, fazla çalışma ve yıllık izin alacakları',
+          'Arabuluculuk görüşmeleri ve işe iade davaları',
+        ],
+      },
+      {
+        slug: 'gayrimenkul-hukuku',
+        numeral: 'IX',
+        title: 'Gayrimenkul Hukuku',
+        summary:
+          'Taşınmaz mülkiyeti, tapu kayıtları, paylı mülkiyet ve taşınmazların kullanımından kaynaklanan uyuşmazlıklar.',
+        items: [
+          'Tapu iptali ve tescil davaları',
+          'Ortaklığın giderilmesi ve önalım hakkı',
+          'El atmanın önlenmesi ve ecrimisil',
+          'Kat mülkiyeti ve ortak alan uyuşmazlıkları',
+        ],
+      },
+      {
+        slug: 'ticaret-hukuku',
+        numeral: 'X',
+        title: 'Ticaret Hukuku',
+        summary:
+          'Şirketlerin kuruluş ve faaliyet süreçleri, ortaklar arasındaki ilişkiler ve ticari sözleşmelerden doğan alacaklar.',
+        items: [
+          'Şirket kuruluşu ve pay devri',
+          'Genel kurul kararlarının iptali',
+          'Ticari satış ve tedarik sözleşmeleri',
+          'Çek ve senetlerden doğan uyuşmazlıklar',
         ],
       },
       {
         slug: 'bilisim-hukuku',
-        numeral: 'V',
-        title: 'Bilişim ve Teknoloji Hukuku',
+        numeral: 'XI',
+        title: 'Bilişim Hukuku',
         summary:
-          'Dijitalleşen ticari ve kişisel ilişkilerde bilişim hukuku, kripto varlıklar ve yapay zekâ gündeminin hukuki boyutu.',
+          'Dijital platformlarda kişilik hakları, kişisel verilerin korunması ve elektronik işlemlerden kaynaklanan uyuşmazlıklar.',
         items: [
-          'Bilişim hukuku kapsamındaki uyuşmazlıklar',
-          'Kripto para düzenlemeleri ve dijital varlıklara ilişkin değerlendirme',
-          'Yapay zekâ uygulamalarının hukuki etkilerinin izlenmesi',
+          'İnternet yayınlarına ilişkin başvurular',
+          'Kişisel verilerin hukuka aykırı kullanımı',
+          'Bilişim sistemlerine izinsiz erişim',
+          'Elektronik sözleşmeler ve dijital deliller',
         ],
       },
       {
-        slug: 'kamu-hukuku',
-        numeral: 'VI',
-        title: 'Kamu Hukuku ve İdari Süreçler',
+        slug: 'trafik-kazasi-hukuku',
+        numeral: 'XII',
+        title: 'Trafik Kazası Hukuku',
         summary:
-          'Anayasa Mahkemesi ve TBMM deneyimiyle kamu hukuku, yasama teknikleri ve idari işleyiş alanlarında yetkinlik.',
+          'Trafik kazalarında kusur ve sorumluluğun belirlenmesi ile araç hasarı, yaralanma veya ölüm nedeniyle doğan tazminat talepleri.',
         items: [
-          'İdari süreçlerin ve yazışma usullerinin takibi',
-          'Mevzuat ve hukuki metinlerin incelenmesi',
-          'Kamu hukuku uygulamalarının değerlendirilmesi',
+          'Kaza tespit tutanakları ve kusur raporları',
+          'Araç değer kaybı ve onarım giderleri',
+          'Araçtan mahrum kalma nedeniyle doğan zararlar',
+          'Yaralanmalı ve ölümlü kazalarda tazminat',
+        ],
+      },
+      {
+        slug: 'vergi-hukuku',
+        numeral: 'XIII',
+        title: 'Vergi Hukuku',
+        summary:
+          'Vergi tarhiyatları, vergi cezaları ve kamu alacaklarının tahsiline ilişkin idari başvurular ve vergi davaları.',
+        items: [
+          'Vergi inceleme raporlarının değerlendirilmesi',
+          'Vergi ve ceza ihbarnameleri',
+          'Vergi hatalarının düzeltilmesi ve iade talepleri',
+          'Ödeme emri ve e-haciz işlemleri',
+        ],
+      },
+      {
+        slug: 'tazminat-hukuku',
+        numeral: 'XIV',
+        title: 'Tazminat Hukuku',
+        summary:
+          'Haksız fiil veya sözleşmeye aykırılık nedeniyle doğan maddi zararların ve manevi tazminat taleplerinin değerlendirilmesi.',
+        items: [
+          'Sorumluluğun ve nedensellik bağının incelenmesi',
+          'Kazanç kaybı ve çalışma gücü kaybı',
+          'Destekten yoksun kalma tazminatı',
+          'Kişilik haklarının ihlali nedeniyle manevi tazminat',
+        ],
+      },
+      {
+        slug: 'saglik-hukuku',
+        numeral: 'XV',
+        title: 'Sağlık Hukuku',
+        summary:
+          'Hasta hakları, tıbbi müdahaleler ve sağlık hizmetlerinin sunumundan doğan sorumluluğa ilişkin uyuşmazlıklar.',
+        items: [
+          'Aydınlatılmış onam ve hasta mahremiyeti',
+          'Tıbbi kayıtların ve bilirkişi raporlarının incelenmesi',
+          'Hatalı tıbbi uygulama iddiaları',
+          'Sağlık kuruluşlarına yönelik başvuru ve tazminat talepleri',
+        ],
+      },
+      {
+        slug: 'tuketici-hukuku',
+        numeral: 'XVI',
+        title: 'Tüketici Hukuku',
+        summary:
+          'Tüketici sözleşmeleri, ayıplı mal ve hizmetler ile mesafeli satışlardan doğan uyuşmazlıklar.',
+        items: [
+          'Bedel iadesi, onarım ve değişim talepleri',
+          'Cayma hakkı ve abonelik sözleşmeleri',
+          'Tüketici hakem heyeti başvuruları',
+          'Hakem heyeti kararlarına itiraz ve tüketici davaları',
+        ],
+      },
+      {
+        slug: 'yabancilar-hukuku',
+        numeral: 'XVII',
+        title: 'Yabancılar Hukuku',
+        summary:
+          'Yabancıların Türkiye’de ikamet ve çalışma koşulları, vatandaşlık başvuruları ve göç idaresi işlemlerine ilişkin hukuki süreçler.',
+        items: [
+          'İkamet izni başvuruları ve ret kararları',
+          'Çalışma izni işlemleri',
+          'Türk vatandaşlığı başvuruları',
+          'Sınır dışı ve idari gözetim kararlarına karşı başvurular',
         ],
       },
     ],
@@ -568,7 +643,7 @@ export const CONTENT = {
    * ------------------------------------------------------------------ */
   contactPage: {
     seo: {
-      title: 'İletişim ve Randevu',
+      title: 'İletişim Ve Randevu',
       description:
         'Ankara’daki hukuk büromuzla iletişime geçin: telefon, e-posta, LinkedIn ve randevu talebi.',
     },
@@ -576,27 +651,34 @@ export const CONTENT = {
       numeral: 'III',
       eyebrow: 'İletişim',
       title: 'İletişim',
-      lead: 'Dosyanıza ilişkin kısa bir ön bilgilendirme ile iletişime geçebilirsiniz. İlk değerlendirme sonrası izlenecek yol birlikte belirlenir.',
+      lead: 'Görüşmeler randevu ile yapılır. Randevu taleplerinizi telefon veya e-posta yoluyla iletebilirsiniz.',
     },
-    channelsHeading: 'İletişim kanalları',
+    channelsHeading: 'İletişim Kanalları',
     /** `id`, iletişim bilgisinin hangi alandan beslendiğini belirtir. */
     channels: [
-      { id: 'phone', label: 'Telefon', note: 'Hafta içi mesai saatlerinde' },
+      { id: 'phone', label: 'Telefon', note: null },
+      { id: 'location', label: 'Adres', note: 'Görüşmeler randevu ile planlanır' },
       { id: 'email', label: 'E-posta', note: '24 saat içinde dönüş hedeflenir' },
       { id: 'linkedin', label: 'LinkedIn', note: LINKEDIN_LABEL },
-      { id: 'location', label: 'Konum', note: 'Görüşmeler randevu ile planlanır' },
     ],
     linkedinValue: 'Profil',
+    hours: {
+      title: 'Çalışma Saatleri',
+      schedule: [
+        { days: 'Pazartesi–Cuma', hours: '08.30–18.30' },
+        { days: 'Cumartesi–Pazar', hours: 'Kapalı' },
+      ],
+    },
     details: {
       phone: 'Telefon',
       email: 'E-posta',
-      location: 'Konum',
+      location: 'Adres',
     },
     form: {
       id: 'form',
       eyebrow: 'Randevu Talebi',
-      title: 'Talebinizi yazın',
-      text: 'Aşağıdaki alanları doldurduğunuzda e-posta uygulamanızda hazır bir mesaj oluşturulur. Dilerseniz doğrudan telefonla da ulaşabilirsiniz.',
+      title: 'İletişim Formu',
+      text: 'Randevu talebinizde görüşmenin konusunu ve size ulaşılabilecek iletişim bilgilerini belirtmeniz yeterlidir.',
       labels: {
         name: 'Ad Soyad',
         phone: 'Telefon',
@@ -606,7 +688,7 @@ export const CONTENT = {
       },
       consent:
         'Paylaştığım bilgilerin yalnızca talebimin yanıtlanması amacıyla işlenmesine onay veriyorum.',
-      submit: 'Talebi Gönder',
+      submit: 'E-posta Taslağı Oluştur',
       hint: 'Form, e-posta uygulamanızda bir mesaj taslağı oluşturur.',
       status: 'E-posta uygulamanız açılıyor. Açılmazsa doğrudan e-posta gönderebilirsiniz.',
       /** Oluşturulan e-posta taslağının başlığı ve alan adları. */
@@ -623,9 +705,9 @@ export const CONTENT = {
    * 404
    * ------------------------------------------------------------------ */
   notFound: {
-    seo: { title: 'Sayfa bulunamadı' },
+    seo: { title: 'Sayfa Bulunamadı' },
     code: '404',
-    title: 'Sayfa bulunamadı',
+    title: 'Sayfa Bulunamadı',
     text: 'Aradığınız sayfa taşınmış veya hiç var olmamış olabilir. Aşağıdaki bağlantılardan devam edebilirsiniz.',
   },
 } as const;

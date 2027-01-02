@@ -25,8 +25,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     '## Faaliyet Alanları',
     ...CONTENT.practiceAreas.areas.map((area) => {
-      const meta = CONTENT.practiceAreaSeo[area.slug];
-      return `- [${area.title}](${link(`faaliyet-alanlari/${area.slug}/`)}): ${meta.description}`;
+      return `- [${area.title}](${link(`faaliyet-alanlari/${area.slug}/`)}): ${area.summary}`;
     }),
     '',
     '## Not',

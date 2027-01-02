@@ -19,29 +19,28 @@ interface Props {
 }
 
 const { area } = Astro.props;
-const { practiceAreas, practiceAreaSeo, ui, contact } = CONTENT;
+const { practiceAreas, ui, contact } = CONTENT;
 const origin = Astro.site ?? Astro.url;
 const root = baseOrigin(origin);
 const pageUrl = absoluteUrl(`/faaliyet-alanlari/${area.slug}/`, origin);
-const meta = practiceAreaSeo[area.slug];
 
 const otherAreas = practiceAreas.areas.filter((item) => item.slug !== area.slug);
 
 const steps = [
   {
     numeral: 'I',
-    title: 'Ön değerlendirme',
-    text: 'Dosyanızın kapsamını kısaca dinler, ilk izlenimi ve izlenebilecek yolları paylaşırım.',
+    title: 'Ön Değerlendirme',
+    text: 'Talebin kapsamı, ilgili belgeler ve varsa devam eden yargılamanın aşaması incelenir.',
   },
   {
     numeral: 'II',
-    title: 'Hukuki analiz',
-    text: 'Güncel mevzuat ve içtihat taranır; güçlü ve zayıf noktalar netleştirilir.',
+    title: 'Hukuki Analiz',
+    text: 'İddia ve savunmalar, mevcut deliller ve ilgili yargı kararları ışığında değerlendirilir.',
   },
   {
     numeral: 'III',
-    title: 'Yol haritası',
-    text: 'Müzakere, sözleşme veya yargılama seçenekleri somut bir plana dönüştürülür.',
+    title: 'Başvuru Yolları',
+    text: 'Başvuru mercileri, yasal süreler ve olası giderler hakkında müvekkile bilgi verilir.',
   },
 ];
 
@@ -73,7 +72,7 @@ const schema = [
 ];
 ---
 
-<BaseLayout title={meta.title} description={meta.description} schema={schema}>
+<BaseLayout title={area.title} description={area.summary} schema={schema}>
   <PageHero numeral={area.numeral} eyebrow={practiceAreas.hero.eyebrow} title={area.title} />
 
   <nav class="shell pt-10 text-[0.72rem] text-stone-500" aria-label="Sayfa yolu">
@@ -125,7 +124,7 @@ const schema = [
   <section class="section bg-parchment-100" aria-labelledby="gorusme">
     <div class="shell">
       <h2 id="gorusme" class="text-[clamp(1.5rem,3vw,2.2rem)] text-ink-900">
-        Görüşme nasıl ilerler?
+        Dosyanın İncelenmesi
       </h2>
 
       <ol class="mt-12 grid gap-px overflow-hidden border border-ink-900/10 bg-ink-900/10 sm:grid-cols-3">
@@ -146,7 +145,7 @@ const schema = [
         id="diger-alanlar"
         class="font-display text-[0.62rem] uppercase tracking-[0.42em] text-gold-700"
       >
-        Diğer faaliyet alanları
+        Diğer Faaliyet Alanları
       </h2>
 
       <ul class="mt-8 border-t border-ink-900/10">

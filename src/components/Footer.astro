@@ -46,6 +46,24 @@ const year = new Date().getFullYear();
             </a>
           </li>
         ))}
+        <li>
+          <a
+            href={withBase('/cerez-politikasi/')}
+            class="link-rule text-parchment-200/75 transition-colors hover:text-gold-300"
+          >
+            Çerez Politikası
+          </a>
+        </li>
+        <li>
+          <button
+            hidden
+            id="cookie-settings"
+            class="link-rule cursor-pointer text-parchment-200/75 hover:text-gold-300"
+            aria-haspopup="dialog"
+          >
+            Çerez Tercihleri
+          </button>
+        </li>
       </ul>
     </nav>
 
@@ -83,3 +101,58 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
+
+<dialog
+  id="cookie-panel"
+  aria-labelledby="cookie-title"
+  aria-describedby="cookie-info"
+  class="plate-dark fixed inset-x-0 top-auto bottom-4 m-auto w-[min(32rem,92vw)] rounded-lg border border-gold-500/40 p-6 text-parchment-50 shadow-xl backdrop:bg-black/40"
+>
+  <h2 id="cookie-title" class="font-display text-xl text-gold-300">
+    Çerez Tercihleri
+  </h2>
+  <p id="cookie-info" class="mt-3 leading-relaxed">
+    Tercihinizi 180 gün hatırlamamıza izin verir misiniz? Reddederseniz yalnızca bu tarayıcı oturumu
+    boyunca hatırlarız. Analiz ve reklam çerezleri kullanmıyoruz.
+  </p>
+  <a class="mt-3 inline-block underline underline-offset-4" href={withBase('/cerez-politikasi/')}>
+    Çerez Politikası
+  </a>
+  <form method="dialog" class="mt-5 grid grid-cols-2 gap-3">
+    <button value="reject">Reddet</button>
+    <button value="accept">Kabul et</button>
+  </form>
+</dialog>
+
+<style>
+  #cookie-panel button {
+    cursor: pointer;
+    border: 1px solid var(--color-gold-500);
+    padding: 0.75rem;
+    border-radius: 0.25rem;
+  }
+  #cookie-panel button:is(:hover, :focus-visible) {
+    background: var(--color-gold-300);
+    color: var(--color-ink-900);
+  }
+</style>
+
+<script>
+  const panel = document.querySelector<HTMLDialogElement>('#cookie-panel')!;
+  const settings = document.querySelector<HTMLButtonElement>('#cookie-settings')!;
+  settings.hidden = false;
+  settings.onclick = () => panel.showModal();
+  panel.querySelector('form')!.addEventListener('submit', (event) => {
+    const accepted = (event.submitter as HTMLButtonElement)?.value === 'accept';
+    const choice = accepted ? 'accept; Max-Age=15552000' : 'reject';
+    const secure = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = `ba_preference=${choice}; Path=${import.meta.env.BASE_URL}; SameSite=Lax${secure}`;
+  });
+  const policy = panel.querySelector('a')!;
+  if (location.pathname === policy.pathname) {
+    policy.hidden = true;
+    policy.classList.remove('inline-block');
+  } else if (!/(?:^|;\s*)ba_preference=(accept|reject)(;|$)/.test(document.cookie)) {
+    panel.showModal();
+  }
+</script>

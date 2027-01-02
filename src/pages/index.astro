@@ -32,12 +32,8 @@ const bio = (key: keyof typeof cv.bio) => cv.bio[key];
     <div class="shell w-full">
       <div class="grid items-center gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
         <div>
-          <p class="eyebrow-light" style="--d: 220ms" data-hero-fade>
-            {home.hero.eyebrow}
-          </p>
-
           <h1
-            class="mt-7 text-[clamp(2.9rem,9vw,7rem)] leading-[0.92] tracking-[-0.01em] text-parchment-50"
+            class="text-[clamp(2.9rem,9vw,7rem)] leading-[0.92] tracking-[-0.01em] text-parchment-50"
             data-hero-title
           >
             <span class="sr-only">{CONTENT.identity.role} </span>
@@ -86,21 +82,6 @@ const bio = (key: keyof typeof cv.bio) => cv.bio[key];
           </p>
         </div>
       </div>
-
-      <dl
-        class="mt-20 grid gap-8 border-t border-gold-500/20 pt-8 sm:grid-cols-3"
-        style="--d: 1120ms"
-        data-hero-fade
-      >
-        {home.hero.meta.map((item) => (
-          <div>
-            <dt class="font-display text-[0.55rem] uppercase tracking-[0.42em] text-gold-500/80">
-              {item.label}
-            </dt>
-            <dd class="mt-3 text-[0.95rem] leading-relaxed text-parchment-200/70">{item.value}</dd>
-          </div>
-        ))}
-      </dl>
     </div>
   </section>
 
@@ -148,20 +129,20 @@ const bio = (key: keyof typeof cv.bio) => cv.bio[key];
         lead={home.practice.lead}
       />
 
-      <ul class="mt-16 border-t border-ink-900/10">
+      <a class="btn btn-ghost-dark mt-8" href={withBase('/faaliyet-alanlari/')}>
+        Hukuk Dallarını İnceleyin
+      </a>
+      <ul class="mt-12 grid gap-x-12 lg:grid-cols-2">
         {practiceAreas.areas.map((area) => (
           <li class="border-b border-ink-900/10" data-reveal>
             <a
               href={withBase(`/faaliyet-alanlari/${area.slug}/`)}
-              class="group grid grid-cols-[auto_1fr_auto] items-baseline gap-5 py-7 sm:gap-10 sm:py-8"
+              class="group grid grid-cols-[auto_1fr_auto] items-baseline gap-3 py-6 sm:gap-6"
             >
               <span class="numeral">{area.numeral}</span>
               <span>
-                <span class="block font-display text-xl text-ink-900 transition-colors duration-300 group-hover:text-gold-700 sm:text-2xl">
+                <span class="block font-display text-lg text-ink-900 transition-colors duration-300 group-hover:text-gold-700 sm:text-2xl">
                   {area.title}
-                </span>
-                <span class="mt-2.5 block max-w-xl text-[0.98rem] leading-relaxed text-stone-600">
-                  {area.summary}
                 </span>
               </span>
               <span
@@ -217,96 +198,8 @@ const bio = (key: keyof typeof cv.bio) => cv.bio[key];
     </div>
   </section>
 
-  <!-- ======================= EĞİTİM & DENEYİM ======================= -->
-  <section class="section" aria-labelledby={home.credentials.id}>
-    <div class="shell">
-      <SectionHeading
-        id={home.credentials.id}
-        numeral={home.credentials.numeral}
-        eyebrow={home.credentials.eyebrow}
-        title={home.credentials.title}
-      />
-
-      <div class="mt-16 grid gap-16 lg:grid-cols-2 lg:gap-24">
-        <div>
-          <h3 class="rule-label">{ui.labels.education}</h3>
-          <ol class="mt-10 space-y-10">
-            {cv.education.map((item) => (
-              <li class="border-l border-gold-500/35 pl-7" data-reveal>
-                <p class="font-display text-[0.6rem] uppercase tracking-[0.38em] text-gold-700">
-                  {item.period}
-                </p>
-                <p class="mt-3 font-display text-lg text-ink-900">{item.degree}</p>
-                <p class="mt-1.5 text-stone-600">{item.school}</p>
-                {item.note && <p class="mt-2 text-sm italic text-stone-500">{item.note}</p>}
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <div>
-          <h3 class="rule-label">{ui.labels.experience}</h3>
-          <ol class="mt-10 space-y-10">
-            {cv.experience.map((item) => (
-              <li class="border-l border-gold-500/35 pl-7" data-reveal>
-                <p class="font-display text-[0.6rem] uppercase tracking-[0.38em] text-gold-700">
-                  {item.period}
-                </p>
-                <p class="mt-3 font-display text-lg text-ink-900">{item.role}</p>
-                <p class="mt-1.5 text-stone-600">{item.org}</p>
-                <ul class="mt-4 space-y-2 text-[0.96rem] leading-relaxed text-stone-600">
-                  {item.items.slice(0, home.credentials.highlightCount).map((entry) => (
-                    <li class="flex gap-3">
-                      <span
-                        class="mt-2 h-1 w-1 shrink-0 rounded-full bg-gold-500"
-                        aria-hidden="true"
-                      />
-                      <span>{entry}</span>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-
-            {cv.internships.map((item) => (
-              <li class="border-l border-ink-900/12 pl-7" data-reveal>
-                <p class="font-display text-[0.6rem] uppercase tracking-[0.38em] text-stone-500">
-                  {ui.labels.internship} · {item.period}
-                </p>
-                <p class="mt-3 font-display text-lg text-ink-900">{item.org}</p>
-              </li>
-            ))}
-          </ol>
-
-          <a
-            href={withBase('/hakkimda/')}
-            class="link-rule mt-10 inline-block font-display text-[0.68rem] uppercase tracking-[0.3em] text-ink-900"
-          >
-            {ui.labels.allResume}
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================== ALINTI ========================== -->
-  <section class="bg-parchment-200/60 py-24 sm:py-32">
-    <div class="shell-narrow text-center">
-      <Ornament class="mx-auto max-w-[11rem]" />
-      <blockquote
-        class="mt-10 font-display text-[clamp(1.35rem,3vw,2.25rem)] leading-[1.45] text-ink-900"
-        data-reveal
-      >
-        {home.quote.text}
-      </blockquote>
-      <p class="eyebrow mt-9" data-reveal>
-        {home.quote.attribution}
-      </p>
-    </div>
-  </section>
-
   <!-- ============================ CTA ============================ -->
-  <section class="plate-dark section">
+  <section class="plate-dark section border-t border-gold-500/20">
     <div class="shell grid gap-12 lg:grid-cols-[1fr_auto] lg:items-end">
       <div>
         <p class="eyebrow-light" data-reveal>

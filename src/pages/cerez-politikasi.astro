@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { CONTENT } from '../data/content';
+
+const { identity, contact } = CONTENT;
+const title = 'Çerez Politikası';
+---
+
+<BaseLayout
+  title={title}
+  description="Sitenin çerez kullanımı, dış bağlantılar ve tarayıcı ayarları hakkında bilgi."
+>
+  <PageHero
+    eyebrow="Kişisel Verilerin Korunması"
+    title={title}
+    lead="Yalnızca çerez tercihinizi hatırlıyoruz. Siteyi her iki seçimle de kullanabilirsiniz."
+  />
+  <article class="shell section bg-parchment-50 text-ink-900">
+    <div class="mx-auto max-w-2xl space-y-10 text-lg leading-relaxed">
+      <section>
+        <h2 class="mb-3 font-display text-2xl">Çerez Kullanımı</h2>
+        <p>
+          Çerezler, bir internet sitesinin tarayıcınıza kaydettiği küçük veri dosyalarıdır.
+          {identity.fullName} tarafından sunulan bu sitede analiz ve reklam çerezleri kullanılmaz.
+          Seçim yaptığınızda yalnızca bu siteye ait ba_preference çerezi oluşturulur. Bu çerez
+          yalnızca kabul veya ret bilginizi içerir.
+        </p>
+        <p class="mt-4">
+          “Kabul et” seçeneğiyle tercihiniz izninizle 180 gün saklanır. “Reddet” seçeneğiyle aynı
+          oturumda tekrar sorulmaması için ret bilginiz yalnızca tarayıcı oturumu boyunca tutulur.
+          Seçim yapmadan pencereyi kapatırsanız yeni çerez kaydedilmez.
+        </p>
+      </section>
+      <section>
+        <h2 class="mb-3 font-display text-2xl">Dış Bağlantılar</h2>
+        <p>
+          LinkedIn bağlantısını açtığınızda LinkedIn’in sitesine geçersiniz. Orada kullanılan
+          çerezleri LinkedIn’in kendi gizlilik ayarlarından yönetebilirsiniz.
+        </p>
+      </section>
+      <section>
+        <h2 class="mb-3 font-display text-2xl">Tarayıcı Ayarları</h2>
+        <p>
+          Tarayıcınızın gizlilik ayarlarından kayıtlı çerezleri görebilir, silebilir veya yeni
+          çerezleri engelleyebilirsiniz. Sayfanın altındaki “Çerez Tercihleri” düğmesinden
+          seçiminizi istediğiniz zaman değiştirebilir, “Reddet” ile izninizi geri alabilirsiniz.
+        </p>
+      </section>
+      <section>
+        <h2 class="mb-3 font-display text-2xl">İletişim</h2>
+        <p>
+          Çerez kullanımıyla ilgili sorularınız için{' '}
+          <a class="break-all underline underline-offset-4" href={`mailto:${contact.email}`}>
+            {contact.email}
+          </a>
+          adresine yazabilirsiniz.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>
